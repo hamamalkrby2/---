@@ -1,0 +1,6 @@
+{
+  "name": "سدرة المنتهى",
+  "description": "موسوعة سِيَر الأنبياء العطرة وروائع النور والهدى القرآني من سدرة المنتهى — فكرة وتصميم وإشراف همام الكربي.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

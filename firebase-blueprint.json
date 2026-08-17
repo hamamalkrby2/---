@@ -1,0 +1,101 @@
+{
+  "entities": {
+    "reflection": {
+      "title": "Daily Reflection",
+      "description": "User daily spiritual reflection and gratitude entry based on a suggested lesson.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Document ID" },
+        "userId": { "type": "string", "description": "Authenticated Firebase user ID" },
+        "dateStr": { "type": "string", "description": "Date of reflection in YYYY-MM-DD" },
+        "verseId": { "type": "string", "description": "ID of suggested verse or lesson" },
+        "lessonTitle": { "type": "string", "description": "Title of suggested lesson" },
+        "reflectionText": { "type": "string", "description": "Content of user's reflection" },
+        "gratitudeText": { "type": "string", "description": "Content of user's gratitude entry" },
+        "mood": { "type": "string", "description": "Selected spiritual state/mood" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Update timestamp" }
+      },
+      "required": ["id", "userId", "dateStr", "verseId", "lessonTitle", "reflectionText", "gratitudeText", "mood", "createdAt", "updatedAt"]
+    },
+    "quizProfile": {
+      "title": "Quiz Profile",
+      "description": "User overall quiz statistics and performance metrics.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner userId" },
+        "totalPoints": { "type": "integer", "description": "Cumulative points" },
+        "quizzesTaken": { "type": "integer", "description": "Number of quizzes took" },
+        "correctAnswers": { "type": "integer", "description": "Total right choices" },
+        "totalQuestions": { "type": "integer", "description": "Total attempted questions" },
+        "streak": { "type": "integer", "description": "Consecutive days completed" },
+        "lastQuizDate": { "type": "string", "description": "Last active day in YYYY-MM-DD" },
+        "unlockedBadges": { "type": "array", "description": "Unlocked titles" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "totalPoints", "quizzesTaken", "correctAnswers", "totalQuestions", "streak", "lastQuizDate", "unlockedBadges", "createdAt", "updatedAt"]
+    },
+    "quizAttempt": {
+      "title": "Quiz Attempt",
+      "description": "Detailed log of a single quiz session.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "prophetId": { "type": "string" },
+        "prophetName": { "type": "string" },
+        "score": { "type": "integer" },
+        "totalCount": { "type": "integer" },
+        "pointsEarned": { "type": "integer" },
+        "difficulty": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "prophetId", "prophetName", "score", "totalCount", "pointsEarned", "difficulty", "createdAt"]
+    },
+    "scientificDocumentation": {
+      "title": "Scientific Documentation",
+      "description": "Historical and Shariah verified references and documentation for a specific story part.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Document ID matching prophetId_partIndex" },
+        "prophetId": { "type": "string", "description": "ID of the prophet or story" },
+        "prophetName": { "type": "string", "description": "Arabic/English name of the prophet" },
+        "partIndex": { "type": "integer", "description": "0-based story part index" },
+        "storyPartSnippet": { "type": "string", "description": "Excerpt of the story part text" },
+        "quranicVerses": { "type": "array", "description": "Quranic references" },
+        "hadithReferences": { "type": "array", "description": "Hadith references" },
+        "historicalBooks": { "type": "array", "description": "Classical historical books" },
+        "scholarlyInterpretations": { "type": "array", "description": "Scholarly works & tafsirs" },
+        "detailedExplanation": { "type": "string", "description": "Detailed validation writeup" },
+        "isVerified": { "type": "boolean", "description": "Whether the information has been vetted" },
+        "verifiedBy": { "type": "string", "description": "Vetting authority" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "prophetId", "prophetName", "partIndex", "storyPartSnippet",
+        "quranicVerses", "hadithReferences", "historicalBooks", "scholarlyInterpretations",
+        "detailedExplanation", "isVerified", "verifiedBy", "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "reflections/{reflectionId}": {
+      "schema": "reflection",
+      "description": "Daily reflections list."
+    },
+    "quizProfiles/{userId}": {
+      "schema": "quizProfile",
+      "description": "Quiz profiles containing badges and scores."
+    },
+    "quizAttempts/{attemptId}": {
+      "schema": "quizAttempt",
+      "description": "Detailed answers attempt logs."
+    },
+    "scientificDocumentations/{docId}": {
+      "schema": "scientificDocumentation",
+      "description": "Verified scientific documentation for story parts."
+    }
+  }
+}

@@ -1,0 +1,316 @@
+@import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@200..1000&family=Tajawal:wght@300;400;500;700;900&family=Scheherazade+New:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-sans: "Amiri", "Scheherazade New", serif;
+  --font-serif: "Amiri", serif;
+  --font-tajawal: "Tajawal", sans-serif;
+  --font-scheherazade: "Scheherazade New", serif;
+}
+
+:root {
+  --color-white: #fffefb; /* Rich royal ivory */
+  --color-black: #0c0a09;
+}
+
+.dark {
+  --color-white: #100e0b; /* Spiritual obsidian-gold */
+  --color-black: #fafaf9;
+
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+  --shadow-xl: none;
+  --shadow-2xl: none;
+}
+
+body {
+  direction: rtl;
+  font-family: var(--font-sans);
+}
+
+/* Smooth color transition for seamless dark/light mode switching */
+*, ::before, ::after {
+  transition-property: background-color, border-color, color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 350ms;
+}
+
+/* Keyframes for the dynamic moving golden Islamic background (spiritual light flow) */
+@keyframes goldenIslamicFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.bg-islamic-pattern {
+  /* Bright, serene, spiritual light-ivory golden background for day mode */
+  background-image: 
+    radial-gradient(circle at 15% 15%, rgba(203, 161, 53, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 85% 85%, rgba(16, 185, 129, 0.05) 0%, transparent 50%),
+    url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0l30 30-30 30L0 30z' fill='%23d4af37' fill-opacity='0.04' stroke='%23d4af37' stroke-opacity='0.08' stroke-width='1'/%3E%3C/svg%3E"),
+    linear-gradient(135deg, #FAF6EB 0%, #FDFBF7 25%, #F4ECD8 50%, #FDFBF7 75%, #FAF6EB 100%);
+  background-size: 100% 100%, 100% 100%, 120px 120px, 400% 400%;
+  animation: goldenIslamicFlow 28s ease infinite;
+  background-attachment: fixed;
+}
+
+.dark .bg-islamic-pattern {
+  /* Mystical deep gold-obsidian background with slow shimmer to prevent ambient glare */
+  background-image: 
+    radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.12) 0%, transparent 50%),
+    radial-gradient(circle at 85% 85%, rgba(203, 161, 53, 0.09) 0%, transparent 50%),
+    url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0l30 30-30 30L0 30z' fill='%23d4af37' fill-opacity='0.03' stroke='%23d4af37' stroke-opacity='0.05' stroke-width='1'/%3E%3C/svg%3E"),
+    linear-gradient(135deg, #091A16 0%, #0D2723 25%, #071311 50%, #0D2723 75%, #091A16 100%);
+  background-size: 100% 100%, 100% 100%, 120px 120px, 400% 400%;
+  animation: goldenIslamicFlow 28s ease infinite;
+  background-attachment: fixed;
+}
+
+/* Cohesive panel/card theme customization to support the fine dynamic gold system */
+.bg-white {
+  background-color: rgba(255, 255, 253, 0.9) !important; /* Soft ivory/white in day mode */
+  border-color: rgba(203, 161, 53, 0.25) !important; /* Elegant golden border */
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 30px -4px rgba(139, 115, 85, 0.08) !important; /* Gentle brown-gold shadow */
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease !important;
+}
+
+.dark .bg-white {
+  background-color: rgba(13, 39, 35, 0.7) !important;
+  border-color: rgba(203, 161, 53, 0.3) !important;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 30px -4px rgba(0, 0, 0, 0.5) !important;
+}
+
+.bg-stone-50 {
+  background-color: rgba(247, 243, 230, 0.9) !important; /* Warm sand/beige in day mode */
+  border-color: rgba(203, 161, 53, 0.15) !important;
+}
+
+.dark .bg-stone-50 {
+  background-color: rgba(9, 26, 22, 0.95) !important;
+  border-color: rgba(203, 161, 53, 0.1) !important;
+}
+
+.bg-stone-50\/50 {
+  background-color: rgba(247, 239, 219, 0.6) !important;
+  border-color: rgba(212, 175, 55, 0.2) !important;
+}
+
+.dark .bg-stone-50\/50 {
+  background-color: rgba(26, 22, 17, 0.45) !important;
+  border-color: rgba(235, 213, 154, 0.05) !important;
+}
+
+/* Custom premium elements */
+.islamic-border-glow {
+  box-shadow: 0 0 15px -3px rgba(245, 158, 11, 0.12);
+  border: 1.5px solid rgba(212, 175, 55, 0.35) !important;
+}
+
+.islamic-border-glow:hover {
+  box-shadow: 0 0 22px -1px rgba(16, 185, 129, 0.22);
+  border-color: rgba(16, 185, 129, 0.5) !important;
+}
+
+.arabic-text {
+  font-family: "Scheherazade New", "Amiri", serif;
+  font-size: 1.35rem;
+}
+
+/* Exquisite Islamic Double-Frame Border Box */
+.islamic-border-box {
+  position: relative;
+  border: 1.5px solid #d4af37 !important;
+  background-color: rgba(255, 254, 251, 0.98) !important;
+  border-radius: 1.25rem !important;
+  padding: 1.75rem !important;
+  box-shadow: 0 10px 25px -5px rgba(212, 175, 55, 0.08) !important;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dark .islamic-border-box {
+  background-color: rgba(24, 20, 15, 0.98) !important;
+  border-color: rgba(235, 213, 154, 0.25) !important;
+  box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.5) !important;
+}
+
+.islamic-border-box::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  right: 6px;
+  bottom: 6px;
+  border: 0.5px solid rgba(212, 175, 55, 0.3);
+  border-radius: 1rem;
+  pointer-events: none;
+}
+
+/* Beautiful Islamic Corner Ornaments (۞) */
+.islamic-corners {
+  position: relative;
+}
+
+.islamic-corners::before,
+.islamic-corners::after {
+  content: "۞";
+  position: absolute;
+  font-size: 1.25rem;
+  color: #c9a054;
+  font-family: "Amiri", serif;
+  pointer-events: none;
+  opacity: 0.85;
+  z-index: 10;
+  transition: transform 0.3s ease;
+}
+
+.islamic-corners::before {
+  top: 0.6rem;
+  right: 0.6rem;
+}
+
+.islamic-corners::after {
+  top: 0.6rem;
+  left: 0.6rem;
+}
+
+/* Modern Ornamental Line Divider */
+.islamic-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 1.75rem 0;
+  width: 100%;
+}
+
+.islamic-divider::before,
+.islamic-divider::after {
+  content: "";
+  flex: 1;
+  height: 1.5px;
+  background: linear-gradient(to var(--divider-direction, right), transparent, rgba(212, 175, 55, 0.55) 50%, transparent);
+}
+
+.islamic-divider::before {
+  --divider-direction: left;
+  margin-left: 1rem;
+}
+
+.islamic-divider::after {
+  --divider-direction: right;
+  margin-right: 1rem;
+}
+
+.islamic-divider-center {
+  font-family: "Amiri", serif;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #c9a054;
+  padding: 0 0.75rem;
+  user-select: none;
+}
+
+/* Big Typography for reading comfort */
+.story-content {
+  font-family: "Amiri", serif;
+  font-size: 1.45rem !important; /* Extremely clear and professional enlarged scale */
+  line-height: 2 !important;
+  color: #1c1917 !important; /* Premium high-contrast dark charcoal */
+}
+
+.dark .story-content {
+  color: #f5f5f4 !important;
+}
+
+.verse-text {
+  font-family: "Scheherazade New", serif;
+  font-size: 2rem !important; /* Substantially magnified scripture */
+  line-height: 1.9 !important;
+  color: #15803d !important; /* Radiant Emerald Green */
+  font-weight: 700;
+}
+
+.dark .verse-text {
+  color: #4ade80 !important; /* Neon mint/emerald for high readability in dark */
+}
+/* Floating golden particles background animations */
+@keyframes floatGoldParticle1 {
+  0% {
+    transform: translateY(105%) translateX(0) scale(0.5);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.6;
+  }
+  80% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-20%) translateX(35px) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes floatGoldParticle2 {
+  0% {
+    transform: translateY(105%) translateX(0) scale(0.8);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.7;
+  }
+  75% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateY(-20%) translateX(-40px) scale(0.4);
+    opacity: 0;
+  }
+}
+
+@keyframes floatGoldParticle3 {
+  0% {
+    transform: translateY(105%) translateX(0) scale(0.4);
+    opacity: 0;
+  }
+  40% {
+    opacity: 0.65;
+  }
+  80% {
+    opacity: 0.3;
+  }
+  100% {
+    transform: translateY(-20%) translateX(20px) scale(1.3);
+    opacity: 0;
+  }
+}
+
+.gold-particle-1 {
+  animation: floatGoldParticle1 14s linear infinite;
+}
+
+.gold-particle-2 {
+  animation: floatGoldParticle2 19s linear infinite;
+}
+
+.gold-particle-3 {
+  animation: floatGoldParticle3 24s linear infinite;
+}
+
+.gold-particle-glow {
+  background: radial-gradient(circle, rgba(253, 224, 71, 0.8) 0%, rgba(245, 158, 11, 0.35) 45%, transparent 75%);
+  filter: drop-shadow(0 0 4px rgba(253, 224, 71, 0.4));
+  mix-blend-mode: screen;
+}
+

@@ -1,0 +1,173 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Catch-all default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Reuseable global helpers
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+    
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // Validation for daily reflection entries
+    function isValidReflection(data) {
+      return data.id is string && data.id.size() <= 128
+        && data.userId is string && data.userId.size() <= 128
+        && data.userId == request.auth.uid // strict ownership
+        && data.dateStr is string && data.dateStr.size() <= 20
+        && data.verseId is string && data.verseId.size() <= 128
+        && data.lessonTitle is string && data.lessonTitle.size() <= 500
+        && data.reflectionText is string && data.reflectionText.size() <= 10000
+        && data.gratitudeText is string && data.gratitudeText.size() <= 5000
+        && data.mood is string && data.mood.size() <= 100;
+    }
+
+    // Validation for quiz profile
+    function isValidQuizProfile(data) {
+      return data.userId is string && data.userId.size() <= 128
+        && data.userId == request.auth.uid
+        && data.totalPoints is int && data.totalPoints >= 0
+        && data.quizzesTaken is int && data.quizzesTaken >= 0
+        && data.correctAnswers is int && data.correctAnswers >= 0
+        && data.totalQuestions is int && data.totalQuestions >= 0
+        && data.streak is int && data.streak >= 0
+        && data.lastQuizDate is string && data.lastQuizDate.size() <= 50
+        && data.unlockedBadges is list && data.unlockedBadges.size() <= 50;
+    }
+
+    // Validation for individual quiz attempts
+    function isValidQuizAttempt(data) {
+      return data.id is string && data.id.size() <= 128
+        && data.userId is string && data.userId.size() <= 128
+        && data.userId == request.auth.uid
+        && data.prophetId is string && data.prophetId.size() <= 128
+        && data.prophetName is string && data.prophetName.size() <= 200
+        && data.score is int && data.score >= 0
+        && data.totalCount is int && data.totalCount >= 0
+        && data.pointsEarned is int && data.pointsEarned >= 0
+        && data.difficulty is string && data.difficulty.size() <= 50;
+    }
+
+    // Validation for scientific documentation
+    function isValidScientificDocumentation(data) {
+      return data.id is string && data.id.size() <= 200
+        && data.prophetId is string && data.prophetId.size() <= 128
+        && data.prophetName is string && data.prophetName.size() <= 200
+        && data.partIndex is int && data.partIndex >= 0
+        && data.storyPartSnippet is string && data.storyPartSnippet.size() <= 5000
+        && data.quranicVerses is list && data.quranicVerses.size() <= 50
+        && data.hadithReferences is list && data.hadithReferences.size() <= 50
+        && data.historicalBooks is list && data.historicalBooks.size() <= 50
+        && data.scholarlyInterpretations is list && data.scholarlyInterpretations.size() <= 50
+        && data.detailedExplanation is string && data.detailedExplanation.size() <= 20000
+        && data.isVerified is bool
+        && data.verifiedBy is string && data.verifiedBy.size() <= 200;
+    }
+
+    // Match Reflections
+    match /reflections/{reflectionId} {
+      allow get: if isSignedIn() && existing().userId == request.auth.uid;
+      
+      allow list: if isSignedIn() && resource.data.userId == request.auth.uid;
+      
+      allow create: if isSignedIn() 
+        && isValidId(reflectionId)
+        && isValidReflection(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+        
+      allow update: if isSignedIn()
+        && isValidId(reflectionId)
+        && isValidReflection(incoming())
+        && incoming().userId == existing().userId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly(['reflectionText', 'gratitudeText', 'mood', 'updatedAt'])
+        );
+        
+      allow delete: if isSignedIn() && existing().userId == request.auth.uid;
+    }
+
+    // Match quiz profiles
+    match /quizProfiles/{userId} {
+      allow get: if isSignedIn() && userId == request.auth.uid;
+      
+      allow list: if isSignedIn() && resource.data.userId == request.auth.uid;
+      
+      allow create: if isSignedIn()
+        && userId == request.auth.uid
+        && isValidQuizProfile(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+        
+      allow update: if isSignedIn()
+        && userId == request.auth.uid
+        && isValidQuizProfile(incoming())
+        && incoming().userId == existing().userId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'totalPoints', 'quizzesTaken', 'correctAnswers', 'totalQuestions', 
+            'streak', 'lastQuizDate', 'unlockedBadges', 'updatedAt'
+          ])
+        );
+        
+      allow delete: if isSignedIn() && existing().userId == request.auth.uid;
+    }
+
+    // Match quiz attempts (Immutable)
+    match /quizAttempts/{attemptId} {
+      allow get: if isSignedIn() && existing().userId == request.auth.uid;
+      
+      allow list: if isSignedIn() && resource.data.userId == request.auth.uid;
+      
+      allow create: if isSignedIn()
+        && isValidId(attemptId)
+        && isValidQuizAttempt(incoming())
+        && incoming().createdAt == request.time;
+        
+      allow update: if false; // Quiz attempts are read-only after creation
+      
+      allow delete: if isSignedIn() && existing().userId == request.auth.uid;
+    }
+
+    // Match scientific documentations
+    match /scientificDocumentations/{docId} {
+      allow get: if isSignedIn();
+      allow list: if isSignedIn();
+      allow create: if isSignedIn()
+        && isValidId(docId)
+        && isValidScientificDocumentation(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if isSignedIn()
+        && isValidId(docId)
+        && isValidScientificDocumentation(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'quranicVerses', 'hadithReferences', 'historicalBooks', 
+            'scholarlyInterpretations', 'detailedExplanation', 'isVerified', 
+            'verifiedBy', 'updatedAt'
+          ])
+        );
+      allow delete: if false; // Prevention of deletion
+    }
+  }
+}
